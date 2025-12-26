@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #D7BDE2 0%, #F8C8DC 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(155, 89, 182, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #FFE4EC;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #4A235A;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #9B59B6;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4A235A;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #D7BDE2;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #9B59B6;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.2);
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .hint-text {
+            font-size: 0.85em;
+            color: #9B59B6;
+            margin-top: 5px;
+            font-style: italic;
+            padding-left: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9B59B6, #8E44AD);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(155, 89, 182, 0.5);
+        }
+
+        .required {
+            color: #E74C3C;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Profile Information Collection</h1>
+            <div class="subtitle">Insert your personal profile information!</div>
+        </div>
+
+        <form action="ProfileServlet" method="POST">
+            <div class="form-group">
+                <label for="name">
+                    Full Name <span class="required">*</span>
+                </label>
+                <input type="text" id="name" name="name" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">
+                    Student ID <span class="required">*</span>
+                </label>
+                <input type="text" id="studentId" name="studentId" required placeholder="Your student ID">
+            </div>
+
+            <div class="form-group">
+                <label for="program">
+                    Program <span class="required">*</span>
+                </label>
+                <input type="text" id="program" name="program" placeholder="e.g., Computer Science, Information System Engineering, etc." required>
+                <div class="hint-text">
+                    Enter your academic program or course code of study
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Email <span class="required">*</span>
+                </label>
+                <input type="email" id="email" name="email" required placeholder="Your email address">
+            </div>
+
+            <div class="form-group">
+                <label for="hobbies">
+                    Hobbies
+                </label>
+                <input type="text" id="hobbies" name="hobbies" placeholder="e.g., Reading, Gaming, Sports, Music, etc.">
+                <div class="hint-text">
+                    List your hobbies separated by commas
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="introduction">
+                    Self Introduction <span class="required">*</span>
+                </label>
+                <textarea id="introduction" name="introduction" placeholder="Tell us about yourself..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Profile
+            </button>
+        </form>
+    </div>
+</body>
+</html>
